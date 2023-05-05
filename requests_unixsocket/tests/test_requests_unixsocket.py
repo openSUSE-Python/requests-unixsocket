@@ -1,6 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-
 """Tests for requests_unixsocket"""
 
 import logging
@@ -86,7 +83,7 @@ def test_unix_domain_adapter_connection_proxies_error():
             getattr(session, method)(
                 'http+unix://socket_does_not_exist/path/to/page',
                 proxies={"http+unix": "http://10.10.1.10:1080"})
-        assert ('UnixAdapter does not support specifying proxies'
+        assert ('Proxies are not supported for unix sockets'
                 in str(excinfo.value))
 
 
